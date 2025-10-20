@@ -32,12 +32,12 @@ namespace _3OLIDTS_FátimaVázquez_10
             if (string.IsNullOrEmpty(filtro))
             {
                 sql = @"SELECT id_usr,Nombre,Apellidos,Telefono,Estatura,Edad,Genero 
-                                FROM registro ORDER BY Id DESC;";
+                                FROM registro_usuarios ORDER BY id_usr DESC;";
             }
             else
             {
-                sql = @"SELECT id_usr,Nombre,Apellidos,Telefono,Estatura,Edad,Genero FROM registro 
-                                WHERE nombre LIKE@filtro OR Apellidos LIKE @filtro OR Telefono LIKE @filtro ORDER BY Id DESC;";
+                sql = @"SELECT id_usr,Nombre,Apellidos,Telefono,Estatura,Edad,Genero FROM registro_usuarios 
+                                WHERE nombre LIKE @filtro OR Apellidos LIKE @filtro OR Telefono LIKE @filtro ORDER BY id_usr DESC;";
             }
                 using (MySqlConnection connection = new MySqlConnection(conexionSQL))
                 using (MySqlCommand cmd =  new MySqlCommand(sql, connection))
@@ -69,7 +69,7 @@ namespace _3OLIDTS_FátimaVázquez_10
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al cargar datos: {ex.Message}", "Error" +
+                MessageBox.Show($"Error al cargar datos: {ex.Message}", "Error" +
                     "BD", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
 
